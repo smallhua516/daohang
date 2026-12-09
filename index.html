@@ -331,7 +331,7 @@ body.compact .go{bottom:11px;right:12px}
   <section class="hero">
     <div class="headline">
       <h1>常用入口，<em>一点即达</em></h1>
-      <p><b id="totalCount">22</b> 个办公链接 · <b>6</b> 大分类 · 支持搜索、收藏与快捷键</p>
+      <p><b id="totalCount">29</b> 个办公链接 · <b id="catCount">8</b> 大分类 · 支持搜索、收藏与快捷键</p>
     </div>
 
     <div class="search" role="search">
@@ -389,7 +389,7 @@ body.compact .go{bottom:11px;right:12px}
        n: 显示名称        u: 完整网址（原样粘贴，& 不用改）
        c: 分类 id，取上方 CATS 里的 id，例如 "query"
        g: 文字图标，如 "欧" / "查货" / "KG"  —— 与 i 二选一
-       i: 图形图标，只能用 truck / tax / box / puzzle / color / watermark / pdf / douyin
+       i: 图形图标，只能用 truck / tax / box / puzzle / color / watermark / pdf / douyin / swatch / mixue / drill / paint / ane / yimidida / yunda
        k: 搜索关键词，空格分隔，可写拼音，例如 "库存 kucun"
        样例：{n:"新的查询入口", u:"https://example.com/a", c:"query", g:"新", k:"查询 新入口"},
      【增加分类】在下方 CATS 数组里复制一行，改这 6 个字段：
@@ -404,7 +404,9 @@ body.compact .go{bottom:11px;right:12px}
     {id:"stock",   name:"库存类",       short:"库存",     no:"03", c1:"#10b981", c2:"#4ade80"},
     {id:"product", name:"产品信息类",   short:"产品信息", no:"04", c1:"#f59e0b", c2:"#fb923c"},
     {id:"tool",    name:"工具类",       short:"工具",     no:"05", c1:"#ec4899", c2:"#f472b6"},
-    {id:"case",    name:"案例类",       short:"案例",     no:"06", c1:"#3b82f6", c2:"#818cf8"}
+    {id:"material",name:"辅料类",       short:"辅料",     no:"06", c1:"#0d9488", c2:"#14b8a6"},
+    {id:"case",    name:"案例类",       short:"案例",     no:"07", c1:"#3b82f6", c2:"#818cf8"},
+    {id:"express", name:"常用快运查询类",short:"快运",     no:"08", c1:"#e11d48", c2:"#fb7185"}
   ];
 
   /* g = 文字徽标；i = 图形图标；k = 搜索关键词 */
@@ -422,15 +424,22 @@ body.compact .go{bottom:11px;right:12px}
     {n:"九宫格库房库存", u:"https://kdocs.cn/l/crYuuU5bknvj", c:"stock", g:"九", k:"九宫格 库存 jiugongge kucun"},
     {n:"旭兰迪X1-X8库房产品表", u:"https://www.kdocs.cn/l/cu34H90NEiBD", c:"product", g:"旭", k:"旭兰迪 X1 X8 产品 型号 xulandi"},
     {n:"大库产品重量体积统计表", u:"https://www.kdocs.cn/l/cdh1CopDoQu6", c:"product", g:"KG", k:"重量 体积 公斤 KG 抛重 立方 zhongliang tiji"},
+    {n:"丙烯酸色卡表", u:"https://www.kdocs.cn/l/cgl2d1aclonv", c:"product", i:"swatch", k:"丙烯酸 色卡 颜色 色号 bingxisuan seka"},
     {n:"悬浮最新装箱规格", u:"https://www.kdocs.cn/l/che3YV1myz0P", c:"product", i:"box", k:"悬浮 装箱 规格 纸箱 包装 zhuangxiang xuanfu"},
     {n:"产品质保期限", u:"https://www.kdocs.cn/l/cq1DnGNAuW0e", c:"product", g:"质保", k:"质保 保修 期限 售后 zhibao"},
+    {n:"蜜雪冰城下单录入", u:"https://www.kdocs.cn/l/cuP6mIWbooqm", c:"product", i:"mixue", k:"蜜雪冰城 下单 录入 奶茶 mixue dingdan"},
     {n:"地胶拼接工具", u:"https://smallhua516.github.io/-2/", c:"tool", i:"puzzle", k:"地胶 拼接 拼图 拼花 工具 dijiao pinjie"},
     {n:"场地配色工具", u:"https://smallhua516.github.io/obn-pickleball/", c:"tool", i:"color", k:"场地 配色 颜色 色彩 匹克球 changdi peise"},
     {n:"水印处理工具", u:"https://smallhua516.github.io/obn-shuiyin/", c:"tool", i:"watermark", k:"水印 加水印 图片 工具 shuiyin"},
     {n:"PDF处理转换工具", u:"https://www.ilovepdf.com/zh-cn", c:"tool", i:"pdf", k:"pdf 转换 合并 压缩 拆分 ilovepdf"},
     {n:"抖音视频去水印下载工具", u:"https://dy.kukutool.com/", c:"tool", i:"douyin", k:"抖音 去水印 视频 下载 douyin tiktok shipin"},
+    {n:"所需工具/辅料表", u:"https://www.kdocs.cn/l/cqHAuNf24SFZ", c:"material", i:"drill", k:"工具 辅料 材料 清单 gongju fuliao"},
+    {n:"辅料用量表", u:"https://www.kdocs.cn/l/cr51r36oE4NX", c:"material", i:"paint", k:"辅料 用量 油漆 消耗 fuliao yongliang"},
     {n:"VR+案例集", u:"https://vr.justeasy.cn/micro/cases/M3lreS8yNkF2V3RVNGJ1ZGpwMHc0dz09.html", c:"case", g:"VR", k:"VR 案例 全景  vr anli"},
-    {n:"企业宣传册+案例集", u:"https://book.yunzhan365.com/bookcase/hkshu/index.html", c:"case", g:"企业", k:"企业 宣传册 画册 案例 电子册 qiye xuanchuance"}
+    {n:"企业宣传册+案例集", u:"https://book.yunzhan365.com/bookcase/hkshu/index.html", c:"case", g:"企业", k:"企业 宣传册 画册 案例 电子册 qiye xuanchuance"},
+    {n:"安能快运", u:"https://www.ane56.com/self-Check.html", c:"express", i:"ane", k:"安能 快运 物流 查件 aneng56"},
+    {n:"壹米滴答", u:"https://www.yimidida.com/demoModel?id=86733879-66EF-6008-AA92-9962D41E1287&params=", c:"express", i:"yimidida", k:"壹米滴答 快运 物流 查件 yimidida"},
+    {n:"韵达快运", u:"https://www.yunda56.com/ky_ydioa/ydweb/search_kjcx.php?type=1", c:"express", i:"yunda", k:"韵达 快运 物流 查件 yunda yunda56"}
   ];
 
   /* ============ 图形图标（内联 SVG，离线可用） ============ */
@@ -455,7 +464,33 @@ body.compact .go{bottom:11px;right:12px}
     douyin: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
       +'<g stroke="#25f4ee" transform="translate(-1.2,-1)" opacity=".95"><ellipse cx="7" cy="16.6" rx="3.2" ry="2.4" transform="rotate(-18 7 16.6)"/><path d="M9.6 15.2V4.8l9-2.2v3.3l-9 2.2v7.1"/></g>'
       +'<g stroke="#fe2c55" transform="translate(1.2,1)" opacity=".95"><ellipse cx="7" cy="16.6" rx="3.2" ry="2.4" transform="rotate(-18 7 16.6)"/><path d="M9.6 15.2V4.8l9-2.2v3.3l-9 2.2v7.1"/></g>'
-      +'<g stroke="currentColor"><ellipse cx="7" cy="16.6" rx="3.2" ry="2.4" transform="rotate(-18 7 16.6)"/><path d="M9.6 15.2V4.8l9-2.2v3.3l-9 2.2v7.1"/></g></svg>'
+      +'<g stroke="currentColor"><ellipse cx="7" cy="16.6" rx="3.2" ry="2.4" transform="rotate(-18 7 16.6)"/><path d="M9.6 15.2V4.8l9-2.2v3.3l-9 2.2v7.1"/></g></svg>',
+
+    /* 色卡：多色卡片条 */
+    swatch: S+'<rect x="3.5" y="5" width="4.2" height="14" rx="1.3" fill="#ff6b6b" stroke="none"/><rect x="9.9" y="5" width="4.2" height="14" rx="1.3" fill="#ffd43b" stroke="none"/><rect x="16.3" y="5" width="4.2" height="14" rx="1.3" fill="#4dabf7" stroke="none"/>'+E,
+
+    /* 电钻 */
+    drill: S+'<path d="M4 6.5h10.5v5.5H4z"/><path d="M14.5 8h3v2.5h-3z"/><path d="M17.5 8.4h3.2"/><path d="M6 12v3.5h3"/><rect x="5" y="15.5" width="5" height="4" rx="1"/><path d="M11.5 9.2h.01"/>'+E,
+
+    /* 油漆：油漆桶 + 刷子 */
+    paint: S+'<path d="M4.5 10h10v9.5h-10z"/><path d="M4 10c0-1.4 2.4-2.4 5.5-2.4S15 8.6 15 10"/><path d="M6.5 13.4c.9 1 2.9 1 3.8 0"/><path d="m15.5 12.5 3.2-3.6 2 1.8-3.2 3.6z"/><path d="m18.7 8.9 1.5-2.2"/>'+E,
+
+    /* 蜜雪冰城：品牌红圆 + 雪王简形 */
+    mixue: '<svg viewBox="0 0 24 24">'
+      +'<circle cx="12" cy="12" r="10" fill="#e60012"/>'
+      +'<path d="M7.5 7.5 9 5.4l3 1.9 3-1.9 1.5 2.1z" fill="#fff"/>'
+      +'<circle cx="12" cy="14.2" r="5" fill="#fff"/>'
+      +'<circle cx="10.2" cy="13.7" r=".7" fill="#e60012"/><circle cx="13.8" cy="13.7" r=".7" fill="#e60012"/>'
+      +'<path d="M10.4 15.7c.9.9 2.3.9 3.2 0" stroke="#e60012" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>',
+
+    /* 安能快运：品牌蓝圆 + 安字 */
+    ane: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a4b9c"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">安</text></svg>',
+
+    /* 壹米滴答：品牌橙圆 + 壹字 */
+    yimidida: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f39800"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">壹</text></svg>',
+
+    /* 韵达快运：品牌红圆 + 韵字 */
+    yunda: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c8102e"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">韵</text></svg>'
   };
 
   var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
@@ -492,8 +527,9 @@ body.compact .go{bottom:11px;right:12px}
   /* ============ 状态 ============ */
   var state={q:"",cat:"all"};
   var DOM={};
-  ["chips","resultCount","groups","quick","quickList","empty","q","clearBtn","resetBtn","toast","totalCount","themeBtn","densityBtn","clockTime","clockDate"].forEach(function(id){DOM[id]=document.getElementById(id);});
+  ["chips","resultCount","groups","quick","quickList","empty","q","clearBtn","resetBtn","toast","totalCount","catCount","themeBtn","densityBtn","clockTime","clockDate"].forEach(function(id){DOM[id]=document.getElementById(id);});
   DOM.totalCount.textContent=LINKS.length;
+  DOM.catCount.textContent=CATS.length;
 
   /* ============ 渲染：筛选条 ============ */
   function renderChips(){

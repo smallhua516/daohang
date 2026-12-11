@@ -376,7 +376,7 @@ body.compact .go{bottom:11px;right:12px}
       <b>快捷键：</b><kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 聚焦搜索 · <kbd>Enter</kbd> 打开首个结果 · <kbd>Alt</kbd>+<kbd>1~9</kbd> 直达第 N 个 · <kbd>Esc</kbd> 清空
     </div>
     <div>
-      <b>小提示：</b>点击 ☆ 收藏常用入口；把本页设为浏览器主页，即可打开浏览器直接办公。单文件、无需联网。
+      <b>小提示：</b>点击 ☆ 收藏常用入口，它们会出现在顶部快捷区，下次一触即达。单文件、无需联网。
     </div>
   </footer>
 </div>
@@ -416,6 +416,8 @@ body.compact .go{bottom:11px;right:12px}
   var LINKS = [
     {n:"欧百娜产品编码表", u:"https://docs.qq.com/sheet/DRHF1c0tieW16TXBI?jumpuin=2149772818&ADPUBNO=27303&ADTAG=CLIENT.QQ.5971_.0&ADSESSION=1683249048&ADUIN=2149772818&tab=BB08J2&friendUin=%25252BqPRcBWW6SXtXuPSqPheDA%25253D%25253D", c:"code", g:"欧", k:"编码 产品 欧百娜 bianma obn sheet"},
     {n:"唯品胜共享编码表", u:"https://docs.qq.com/sheet/DVXRvZnpmd3FIVnNV?_t=1688975755076&tab=9qu2sz&groupUin=V862kmC1IUZ5EnQkWlxHOg%25253D%25253D&ADUIN=548793775&ADSESSION=1689314875&ADTAG=CLIENT.QQ.5989_.0&ADPUBNO=27321&jumpuin=548793775", c:"code", g:"唯", k:"编码 共享 唯品胜 weipinsheng bianma sheet"},
+    {n:"慧采产品表", u:"https://www.kdocs.cn/l/ckRYFLjO345F", c:"code", g:"慧采", k:"慧采 产品 编码 huicai chanpin bianma"},
+    {n:"自营产品表", u:"https://www.kdocs.cn/l/cteWIb5ILRQ7", c:"code", g:"自营", k:"自营 产品 编码 ziying chanpin bianma"},
     {n:"物流信息查询", u:"https://www.kdocs.cn/l/ciBtU7DPQdk2", c:"query", i:"truck", k:"物流 快递 发货 运费 车辆 wuliu kuaidi"},
     {n:"内勤货物查询", u:"https://www.kdocs.cn/l/cnvpIvh5l3SK", c:"query", g:"查货", k:"内勤 货物 查货 查单 chahuo neiqin"},
     {n:"店铺对公信息查询", u:"https://www.kdocs.cn/l/cqImT9SOPAzj", c:"query", g:"对公", k:"店铺 对公 账户 打款 开户 duigong dianpu"},
@@ -669,7 +671,10 @@ body.compact .go{bottom:11px;right:12px}
     if((e.key==="/"&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){
       e.preventDefault();DOM.q.focus();DOM.q.select();return;
     }
-    if(e.key==="Escape"&&!typing){DOM.q.value="";doSearch("");state.cat="all";renderAll();return;}
+    if(e.key==="Escape"){
+      if(!typing){DOM.q.value="";doSearch("");state.cat="all";renderAll();}
+      return;
+    }
     if(e.altKey&&/^[1-9]$/.test(e.key)){
       var cards=DOM.groups.querySelectorAll(".card-main");
       var target=cards[parseInt(e.key,10)-1];

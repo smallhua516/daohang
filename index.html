@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f8fc">
-<title>一触即达 · OBANA办公导航台</title>
+<title>一触即达 · 办公导航台</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%236366f1'/><path d='M36 12 20 36h11l-3 16 16-24H33z' fill='white'/></svg>">
 <style>
 /* ============ 设计令牌 ============ */
@@ -698,8 +698,8 @@ body.compact .go{bottom:11px;right:12px}
     applyTheme(t);set("obn_theme",t);toast(t==="dark"?"已切换深色":"已切换浅色");
   });
 
-  /* 密度 */
-  if(get("obn_density")==="compact")document.body.classList.add("compact");
+  /* 密度：默认紧凑，点击切为舒适 */
+  if(get("obn_density")!=="normal")document.body.classList.add("compact");
   DOM.densityBtn.addEventListener("click",function(){
     var on=document.body.classList.toggle("compact");
     set("obn_density",on?"compact":"normal");toast(on?"紧凑视图":"舒适视图");

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f8fc">
-<title>一触即达 · 办公导航台</title>
+<title>一触即达 · OBANA办公导航台</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%236366f1'/><path d='M36 12 20 36h11l-3 16 16-24H33z' fill='white'/></svg>">
 <style>
 /* ============ 设计令牌 ============ */
@@ -392,7 +392,7 @@ body.compact .go{bottom:11px;right:12px}
        n: 显示名称        u: 完整网址（原样粘贴，& 不用改）
        c: 分类 id，取上方 CATS 里的 id，例如 "query"
        g: 文字图标，如 "欧" / "查货" / "KG"  —— 与 i 二选一
-       i: 图形图标，只能用 truck / tax / box / puzzle / color / watermark / pdf / douyin / swatch / mixue / drill / paint / ane / yimidida / yunda
+       i: 图形图标，只能用 truck / tax / box / puzzle / color / watermark / pdf / douyin / swatch / mixue / drill / paint / ane / yimidida / yunda / court / hopscotch
        k: 搜索关键词，空格分隔，可写拼音，例如 "库存 kucun"
        样例：{n:"新的查询入口", u:"https://example.com/a", c:"query", g:"新", k:"查询 新入口"},
      【增加分类】在下方 CATS 数组里复制一行，改这 6 个字段：
@@ -408,7 +408,7 @@ body.compact .go{bottom:11px;right:12px}
     {id:"product", name:"产品信息类",   short:"产品信息", no:"04", c1:"#f59e0b", c2:"#fb923c"},
     {id:"tool",    name:"工具类",       short:"工具",     no:"05", c1:"#ec4899", c2:"#f472b6"},
     {id:"material",name:"辅料类",       short:"辅料",     no:"06", c1:"#0d9488", c2:"#14b8a6"},
-    {id:"case",    name:"案例类",       short:"案例",     no:"07", c1:"#3b82f6", c2:"#818cf8"},
+    {id:"case",    name:"案例与设计类", short:"案例设计", no:"07", c1:"#3b82f6", c2:"#818cf8"},
     {id:"express", name:"常用快运查询类",short:"快运",     no:"08", c1:"#e11d48", c2:"#fb7185"}
   ];
 
@@ -441,7 +441,8 @@ body.compact .go{bottom:11px;right:12px}
     {n:"所需工具/辅料表", u:"https://www.kdocs.cn/l/cqHAuNf24SFZ", c:"material", i:"drill", k:"工具 辅料 材料 清单 gongju fuliao"},
     {n:"辅料用量表", u:"https://www.kdocs.cn/l/cr51r36oE4NX", c:"material", i:"paint", k:"辅料 用量 油漆 消耗 fuliao yongliang"},
     {n:"VR+案例集", u:"https://vr.justeasy.cn/micro/cases/M3lreS8yNkF2V3RVNGJ1ZGpwMHc0dz09.html", c:"case", g:"VR", k:"VR 案例 全景  vr anli"},
-    {n:"企业宣传册+案例集", u:"https://book.yunzhan365.com/bookcase/hkshu/index.html", c:"case", g:"企业", k:"企业 宣传册 画册 案例 电子册 qiye xuanchuance"},
+    {n:"悬浮全场+半场块数", u:"https://www.kdocs.cn/l/chrtwUv4olAV", c:"case", i:"court", k:"悬浮 全场 半场 块数 篮球场 场地 xuanfu quanchang banchang kuangshu"},
+    {n:"定制功能图案", u:"https://www.kdocs.cn/l/ctFBZKIW5aWO", c:"case", i:"hopscotch", k:"定制 功能 图案 跳房子 设计 dingzhi gongneng tuan"},
     {n:"安能快运", u:"https://www.ane56.com/self-Check.html", c:"express", i:"ane", k:"安能 快运 物流 查件 aneng56"},
     {n:"壹米滴答", u:"https://www.yimidida.com/demoModel?id=86733879-66EF-6008-AA92-9962D41E1287&params=", c:"express", i:"yimidida", k:"壹米滴答 快运 物流 查件 yimidida"},
     {n:"韵达快运", u:"https://www.yunda56.com/ky_ydioa/ydweb/search_kjcx.php?type=1", c:"express", i:"yunda", k:"韵达 快运 物流 查件 yunda yunda56"}
@@ -495,7 +496,13 @@ body.compact .go{bottom:11px;right:12px}
     yimidida: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f39800"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">壹</text></svg>',
 
     /* 韵达快运：品牌红圆 + 韵字 */
-    yunda: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c8102e"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">韵</text></svg>'
+    yunda: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c8102e"/><text x="12" y="16.6" text-anchor="middle" font-size="12" font-weight="800" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff" stroke="none">韵</text></svg>',
+
+    /* 篮球场：俯视图（边线+中线+中圈+罚球区） */
+    court: S+'<rect x="2.5" y="5" width="19" height="14" rx="1.2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.3"/><rect x="2.5" y="8.4" width="3.8" height="7.2"/><rect x="17.7" y="8.4" width="3.8" height="7.2"/><path d="M6.3 9.6a2.4 2.4 0 0 1 0 4.8M17.7 9.6a2.4 2.4 0 0 0 0 4.8"/>'+E,
+
+    /* 跳房子： numbered 格子 */
+    hopscotch: S+'<rect x="6.6" y="3" width="10.8" height="4" rx=".7"/><rect x="6.6" y="7" width="5.1" height="4" rx=".7"/><rect x="12.3" y="7" width="5.1" height="4" rx=".7"/><rect x="6.6" y="11" width="5.1" height="4" rx=".7"/><rect x="12.3" y="11" width="5.1" height="4" rx=".7"/><rect x="6.6" y="15" width="10.8" height="4" rx=".7"/><g stroke="none" fill="currentColor" font-size="3.1" font-weight="800" font-family="Arial,Helvetica,sans-serif" text-anchor="middle"><text x="12" y="5.9">1</text><text x="9.15" y="9.9">2</text><text x="14.85" y="9.9">3</text><text x="9.15" y="13.9">4</text><text x="14.85" y="13.9">5</text><text x="12" y="17.9">6</text></g>'+E
   };
 
   var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';

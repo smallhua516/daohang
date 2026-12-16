@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -315,6 +314,95 @@ footer kbd{margin:0 2px;padding:1px 5px}
 .lock-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .lock-msg{min-height:18px;margin-top:10px;font-size:12px;color:#ef4444;line-height:1.5}
 
+/* ============ 管理面板 ============ */
+.mgr-btn{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;
+  border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface);
+  font-size:12.5px;font-weight:700;color:var(--text);box-shadow:var(--shadow);
+  transition:.18s ease;white-space:nowrap;cursor:pointer;
+}
+.mgr-btn:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.mgr-btn svg{width:16px;height:16px;flex:none}
+
+.mgr-mask{
+  position:fixed;inset:0;z-index:90;background:rgba(15,20,35,.55);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.mgr-mask.show{display:flex}
+.mgr{
+  width:100%;max-width:860px;max-height:92vh;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;
+  box-shadow:0 24px 70px rgba(0,0,0,.34);overflow:hidden;
+  animation:modalIn .22s cubic-bezier(.2,.8,.2,1);
+}
+.mgr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.mgr-head h3{font-size:16px;font-weight:800;margin:0;display:flex;align-items:center;gap:9px}
+.mgr-close{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--text-3);font-size:21px;line-height:1;flex:none;cursor:pointer}
+.mgr-close:hover{background:var(--accent-soft);color:var(--accent)}
+.mgr-tabs{display:flex;gap:6px;padding:12px 22px 0}
+.mgr-tab{padding:8px 16px;border-radius:9px 9px 0 0;font-size:13px;font-weight:700;color:var(--text-3);cursor:pointer;border:1px solid transparent;border-bottom:none}
+.mgr-tab.on{color:var(--accent);background:var(--surface-2);border-color:var(--line)}
+.mgr-body{flex:1;overflow:auto;padding:16px 22px;border:1px solid var(--line);margin:0 22px;border-radius:0 10px 10px 10px;background:var(--surface-2)}
+.mgr-pane[hidden]{display:none}
+.mgr-add{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;margin-bottom:14px;
+  border-radius:9px;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);transition:.16s ease;
+}
+.mgr-add:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mgr-note{font-size:11.5px;color:var(--text-3);line-height:1.7;margin:0 0 14px}
+.mgr-note b{color:var(--text-2)}
+.mrow{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;
+}
+.mrow:hover{border-color:var(--line-strong)}
+.mrow-ico{width:34px;height:34px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;overflow:hidden;cursor:default}
+.mrow-ico svg{width:19px;height:19px}
+.mrow-ico .glyph{font-size:12px}
+.mrow-main{flex:1;min-width:0}
+.mrow-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow-sub{font-size:11px;color:var(--text-3);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow-ops{display:flex;gap:4px;flex:none}
+.mop{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer;
+  color:var(--text-2);font-size:13px;border:1px solid transparent;transition:.14s ease;background:transparent;
+}
+.mop:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+.mop.del:hover{background:rgba(239,68,68,.12);color:#ef4444;border-color:rgba(239,68,68,.3)}
+.mform{
+  padding:14px;margin:2px 0 12px;background:var(--surface);border:1.5px solid var(--accent);border-radius:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:11px;
+}
+.mform.full{grid-template-columns:1fr}
+.mf{display:flex;flex-direction:column;gap:5px}
+.mf label{font-size:11.5px;font-weight:700;color:var(--text-2)}
+.mf input,.mf select{
+  height:38px;padding:0 11px;border-radius:9px;border:1.5px solid var(--line-strong);
+  background:var(--surface-2);color:var(--text);font-size:13px;outline:none;transition:.16s ease;min-width:0;
+}
+.mf input:focus,.mf select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mf-ico-preview{display:flex;align-items:center;gap:8px}
+.mf-ico-preview .mrow-ico{width:38px;height:38px}
+.mf-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+.mf-btn{height:36px;padding:0 16px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.16s ease}
+.mf-btn.save{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.mf-btn.save:hover{filter:brightness(1.08)}
+.mf-btn.cancel{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text-2)}
+.mf-btn.cancel:hover{border-color:var(--accent);color:var(--accent)}
+.mgr-foot{display:flex;align-items:center;gap:10px;padding:15px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mgr-tip{flex:1;min-width:160px;font-size:11.5px;color:var(--text-3);line-height:1.5}
+.mgr-tip b{color:var(--accent)}
+.mgr-reset{height:40px;padding:0 15px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text-2);font-size:12.5px;font-weight:700;cursor:pointer}
+.mgr-reset:hover{border-color:var(--text-3);color:var(--text)}
+.mgr-export{
+  height:40px;padding:0 20px;border-radius:10px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 6px 16px rgba(14,165,233,.28);transition:.16s ease;
+}
+.mgr-export:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.mgr-count{font-size:11.5px;color:var(--text-3);font-weight:600}
+
 /* 紧凑模式 */
 body.compact{--tile:42px;--pad:11px}
 body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:9px}
@@ -342,12 +430,19 @@ body.compact .go{bottom:11px;right:12px}
   .result-count{width:100%}
   .card-ops{opacity:1}
   .go{opacity:1;transform:none}
+  .mgr-btn span{display:none}
+  .mgr-btn{padding:0;width:36px;justify-content:center}
+  .mgr-body{padding:12px 14px;margin:0 14px}
+  .mgr-head,.mgr-tabs,.mgr-foot{padding-left:14px;padding-right:14px}
+  .mform{grid-template-columns:1fr}
+  .mgr-footer-wrap{width:100%;display:flex;gap:8px}
+  .mgr-reset,.mgr-export{flex:1}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 @media print{
-  body::before,body::after,.top-right,.search,.toolbar,.card-ops,.go,.quick,footer,.toast,.lock-mask{display:none!important}
+  body::before,body::after,.top-right,.search,.toolbar,.card-ops,.go,.quick,footer,.toast,.lock-mask,.mgr-mask,.mgr-btn{display:none!important}
   body{background:#fff;padding:0}
   .card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}
 }
@@ -360,7 +455,7 @@ body.compact .go{bottom:11px;right:12px}
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h6.1L9.8 22l9.4-11.8h-6.4z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 4.8 13.4h6.1L9.8 22l9.4-11.8h-6.4z"></path></svg>
       </div>
       <div>
         <div class="brand-name">一触即达</div>
@@ -373,10 +468,14 @@ body.compact .go{bottom:11px;right:12px}
         <span id="clockDate">加载中…</span>
       </div>
       <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg>
       </button>
       <button class="icon-btn" id="densityBtn" type="button" title="切换紧凑 / 舒适视图" aria-label="切换紧凑或舒适视图">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      </button>
+      <button class="mgr-btn" id="mgrBtn" type="button" title="管理链接和分类" aria-label="管理链接和分类">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+        <span>管理</span>
       </button>
     </div>
   </header>
@@ -389,7 +488,7 @@ body.compact .go{bottom:11px;right:12px}
     </div>
 
     <div class="search" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜索名称、分类、域名…  例如：库存 / 水印 / kdocs" aria-label="搜索办公链接">
       <kbd>/</kbd>
       <button class="clear-btn" id="clearBtn" type="button" aria-label="清空搜索">×</button>
@@ -402,7 +501,7 @@ body.compact .go{bottom:11px;right:12px}
   </section>
 
   <!-- 快捷入口 -->
-  <section class="quick" id="quick" hidden aria-label="快捷入口">
+  <section class="quick" id="quick" hidden="" aria-label="快捷入口">
     <div class="quick-head">
       <span class="bolt" aria-hidden="true">⚡</span>
       <h2>快捷入口</h2>
@@ -415,7 +514,7 @@ body.compact .go{bottom:11px;right:12px}
   <main id="groups"></main>
 
   <!-- 空状态 -->
-  <div class="empty" id="empty" hidden>
+  <div class="empty" id="empty" hidden="">
     <div class="big" aria-hidden="true">🔍</div>
     <h3>没有找到匹配的入口</h3>
     <p>换个关键词试试，或清空条件查看全部链接</p>
@@ -438,7 +537,7 @@ body.compact .go{bottom:11px;right:12px}
 <div class="lock-mask" id="lockMask" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="lock-box">
     <div class="lock-head">
-      <span class="lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <span class="lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
       <h3 class="lock-title" id="lockTitle">事业部专属入口</h3>
     </div>
     <p class="lock-sub">此入口仅限本事业部使用，请输入访问密码。</p>
@@ -450,9 +549,45 @@ body.compact .go{bottom:11px;right:12px}
   </div>
 </div>
 
+<!-- 管理面板：可视化增删链接 / 分类（仅本地文件打开时显示） -->
+<div class="mgr-mask" id="mgrMask" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+  <div class="mgr">
+    <div class="mgr-head">
+      <h3 id="mgrTitle"><span aria-hidden="true">🛠️</span> 管理链接与分类</h3>
+      <button class="mgr-close" id="mgrClose" type="button" aria-label="关闭管理面板">×</button>
+    </div>
+    <div class="mgr-tabs" role="tablist">
+      <button class="mgr-tab on" data-tab="links" type="button" role="tab">链接</button>
+      <button class="mgr-tab" data-tab="cats" type="button" role="tab">分类</button>
+    </div>
+    <div class="mgr-body">
+      <p class="mgr-note" id="mgrNote"></p>
+      <div class="mgr-pane" id="pane-links">
+        <button class="mgr-add" id="addLinkBtn" type="button">＋ 新增链接</button>
+        <div id="linkList"></div>
+      </div>
+      <div class="mgr-pane" id="pane-cats" hidden="">
+        <button class="mgr-add" id="addCatBtn" type="button">＋ 新增分类</button>
+        <div id="catList"></div>
+      </div>
+    </div>
+    <div class="mgr-foot">
+      <div class="mgr-tip" id="mgrTip"></div>
+      <div class="mgr-footer-wrap">
+        <button class="mgr-reset" id="mgrReset" type="button">恢复初始</button>
+        <button class="mgr-export" id="mgrExport" type="button">⬇ 下载新网页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
+
+  /* 缓存渲染前的原始 HTML 模板（用于「管理面板」导出新网页）。
+     此刻静态 DOM 已解析完成，但尚未渲染卡片、未加主题/密度类，是干净模板。 */
+  var RAW_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
   /* ============ 数据 ============
      【增加链接】在下方 LINKS 数组里复制一行，改这 5 个字段：
@@ -468,54 +603,57 @@ body.compact .go{bottom:11px;right:12px}
        样例：{id:"finance", name:"财务类", short:"财务", no:"07", c1:"#0ea5e9", c2:"#6366f1"},
      【注意】全角符号会报错：逗号、冒号、引号都必须用英文半角。改完保存并刷新浏览器即可。
   */
-  var CATS = [
-    {id:"code",    name:"产品编码表类", short:"产品编码", no:"01", c1:"#6366f1", c2:"#a855f7"},
-    {id:"query",   name:"查询类",       short:"查询",     no:"02", c1:"#0ea5e9", c2:"#22d3ee"},
-    {id:"stock",   name:"库存类",       short:"库存",     no:"03", c1:"#10b981", c2:"#4ade80"},
-    {id:"product", name:"产品信息类",   short:"产品信息", no:"04", c1:"#f59e0b", c2:"#fb923c"},
-    {id:"tool",    name:"工具类",       short:"工具",     no:"05", c1:"#ec4899", c2:"#f472b6"},
-    {id:"material",name:"辅料类",       short:"辅料",     no:"06", c1:"#0d9488", c2:"#14b8a6"},
-    {id:"case",    name:"案例与设计类", short:"案例设计", no:"07", c1:"#3b82f6", c2:"#818cf8"},
-    {id:"express", name:"常用快运查询类",short:"快运",     no:"08", c1:"#e11d48", c2:"#fb7185"}
+  /*<CATS>*/
+    var CATS = [
+    {id:"code",name:"产品编码表类",short:"产品编码",no:"01",c1:"#6366f1",c2:"#a855f7"},
+    {id:"query",name:"查询类",short:"查询",no:"02",c1:"#0ea5e9",c2:"#22d3ee"},
+    {id:"stock",name:"库存类",short:"库存",no:"03",c1:"#10b981",c2:"#4ade80"},
+    {id:"product",name:"产品信息类",short:"产品信息",no:"04",c1:"#f59e0b",c2:"#fb923c"},
+    {id:"tool",name:"工具类",short:"工具",no:"05",c1:"#ec4899",c2:"#f472b6"},
+    {id:"material",name:"辅料类",short:"辅料",no:"06",c1:"#0d9488",c2:"#14b8a6"},
+    {id:"case",name:"案例与设计类",short:"案例设计",no:"07",c1:"#3b82f6",c2:"#818cf8"},
+    {id:"express",name:"常用快运查询类",short:"快运",no:"08",c1:"#e11d48",c2:"#fb7185"}
   ];
+  /*</CATS>*/
 
   /* g = 文字徽标；i = 图形图标；k = 搜索关键词 */
-  var LINKS = [
-    {n:"欧百娜产品编码表", u:"https://docs.qq.com/sheet/DRHF1c0tieW16TXBI?jumpuin=2149772818&ADPUBNO=27303&ADTAG=CLIENT.QQ.5971_.0&ADSESSION=1683249048&ADUIN=2149772818&tab=BB08J2&friendUin=%25252BqPRcBWW6SXtXuPSqPheDA%25253D%25253D", c:"code", g:"欧", k:"编码 产品 欧百娜 bianma obn sheet"},
-    {n:"唯品胜共享编码表", u:"https://docs.qq.com/sheet/DVXRvZnpmd3FIVnNV?_t=1688975755076&tab=9qu2sz&groupUin=V862kmC1IUZ5EnQkWlxHOg%25253D%25253D&ADUIN=548793775&ADSESSION=1689314875&ADTAG=CLIENT.QQ.5989_.0&ADPUBNO=27321&jumpuin=548793775", c:"code", g:"唯", k:"编码 共享 唯品胜 weipinsheng bianma sheet"},
-    {n:"慧采产品表", u:"https://www.kdocs.cn/l/ckRYFLjO345F", c:"code", g:"慧采", k:"慧采 产品 编码 huicai chanpin bianma"},
-    {n:"自营产品表", u:"https://www.kdocs.cn/l/cteWIb5ILRQ7", c:"code", g:"自营", k:"自营 产品 编码 ziying chanpin bianma"},
-    {n:"物流信息查询", u:"https://www.kdocs.cn/l/ciBtU7DPQdk2", c:"query", i:"truck", k:"物流 快递 发货 运费 车辆 wuliu kuaidi"},
-    {n:"内勤货物查询", u:"https://www.kdocs.cn/l/cnvpIvh5l3SK", c:"query", g:"查货", k:"内勤 货物 查货 查单 chahuo neiqin"},
-    {n:"店铺对公信息查询", u:"https://www.kdocs.cn/l/cqImT9SOPAzj", c:"query", g:"对公", k:"店铺 对公 账户 打款 开户 duigong dianpu"},
-    {n:"欧百娜公司资质查询", u:"https://www.kdocs.cn/l/cePu9dYOeBMZ", c:"query", g:"资质", k:"公司 资质 证照 营业执照 zizhi gongsi"},
-    {n:"一般纳税人资质查询", u:"https://etax.beijing.chinatax.gov.cn:8443/xxbg/view/zhsffw/#/query/ybnsrzgcx", c:"query", i:"tax", k:"税 一般纳税人 发票 税务 国税 etax shui"},
-    {n:"大库代卖查询", u:"https://www.kdocs.cn/l/ccN3fotIAn4z", c:"stock", g:"代卖", k:"大库 代卖 寄售 代销 daimai"},
-    {n:"欧百娜大库房进销存", u:"https://www.kdocs.cn/l/ckL85SUhVD9L", c:"stock", g:"大库", k:"大库 库存 进销存 出入库 daku kucun"},
-    {n:"微米A库房库存", u:"https://kdocs.cn/l/cclal92TmcFW", c:"stock", g:"A", k:"微米 A 库存 weimi kucun"},
-    {n:"九宫格库房库存", u:"https://kdocs.cn/l/crYuuU5bknvj", c:"stock", g:"九", k:"九宫格 库存 jiugongge kucun"},
-    {n:"旭兰迪X1-X8库房产品表", u:"https://www.kdocs.cn/l/cu34H90NEiBD", c:"product", g:"旭", k:"旭兰迪 X1 X8 产品 型号 xulandi"},
-    {n:"大库产品重量体积统计表", u:"https://www.kdocs.cn/l/cdh1CopDoQu6", c:"product", g:"KG", k:"重量 体积 公斤 KG 抛重 立方 zhongliang tiji"},
-    {n:"丙烯酸色卡表", u:"https://www.kdocs.cn/l/cgl2d1aclonv", c:"product", i:"swatch", k:"丙烯酸 色卡 颜色 色号 bingxisuan seka"},
-    {n:"悬浮最新装箱规格", u:"https://www.kdocs.cn/l/che3YV1myz0P", c:"product", i:"box", k:"悬浮 装箱 规格 纸箱 包装 zhuangxiang xuanfu"},
-    {n:"产品质保期限", u:"https://www.kdocs.cn/l/cq1DnGNAuW0e", c:"product", g:"质保", k:"质保 保修 期限 售后 zhibao"},
-    {n:"蜜雪冰城下单录入", u:"https://www.kdocs.cn/l/cuP6mIWbooqm", c:"product", i:"mixue", k:"蜜雪冰城 下单 录入 奶茶 mixue dingdan"},
-    {n:"地胶拼接工具", u:"https://smallhua516.github.io/-2/", c:"tool", i:"puzzle", k:"地胶 拼接 拼图 拼花 工具 dijiao pinjie"},
-    {n:"场地配色工具", u:"https://smallhua516.github.io/obn-pickleball/", c:"tool", i:"color", k:"场地 配色 颜色 色彩 匹克球 changdi peise"},
-    {n:"水印处理工具", u:"https://smallhua516.github.io/obn-shuiyin/", c:"tool", i:"watermark", k:"水印 加水印 图片 工具 shuiyin"},
-    {n:"PDF处理转换工具", u:"https://www.ilovepdf.com/zh-cn", c:"tool", i:"pdf", k:"pdf 转换 合并 压缩 拆分 ilovepdf"},
-    {n:"抖音视频去水印下载工具", u:"https://dy.kukutool.com/", c:"tool", i:"douyin", k:"抖音 去水印 视频 下载 douyin tiktok shipin"},
-    {n:"所需工具/辅料表", u:"https://www.kdocs.cn/l/cqHAuNf24SFZ", c:"material", i:"drill", k:"工具 辅料 材料 清单 gongju fuliao"},
-    {n:"辅料用量表", u:"https://www.kdocs.cn/l/cr51r36oE4NX", c:"material", i:"paint", k:"辅料 用量 油漆 消耗 fuliao yongliang"},
-    {n:"VR+案例集", u:"https://vr.justeasy.cn/micro/cases/M3lreS8yNkF2V3RVNGJ1ZGpwMHc0dz09.html", c:"case", g:"VR", k:"VR 案例 全景  vr anli"},
-    {n:"悬浮全场+半场块数", u:"https://www.kdocs.cn/l/chrtwUv4olAV", c:"case", i:"court", k:"悬浮 全场 半场 块数 篮球场 场地 xuanfu quanchang banchang kuangshu"},
-    {n:"定制功能图案", u:"https://www.kdocs.cn/l/ctFBZKIW5aWO", c:"case", i:"hopscotch", k:"定制 功能 图案 跳房子 设计 dingzhi gongneng tuan"},
-    {n:"悬浮篮球场自主配色", u:"https://www.workbuddy.link/p/zqS7ve6EAdTIcEY211Rkxo", c:"case", i:"basketball", k:"悬浮 篮球场 自主 配色 地板 拼装 xuanfu lanqiuchang peise diban"},
-    {n:"匹克球配色（兼容手机）", u:"https://smallhua516.github.io/pickcolor/", c:"case", i:"pickleball", k:"匹克球 配色 手机 场地 pickleball peise pikeqiu"},
-    {n:"安能快运", u:"https://www.ane56.com/self-Check.html", c:"express", i:"ane", k:"安能 快运 物流 查件 aneng56"},
-    {n:"壹米滴答", u:"https://www.yimidida.com/demoModel?id=86733879-66EF-6008-AA92-9962D41E1287&params=", c:"express", i:"yimidida", k:"壹米滴答 快运 物流 查件 yimidida"},
-    {n:"韵达快运", u:"https://www.yunda56.com/ky_ydioa/ydweb/search_kjcx.php?type=1", c:"express", i:"yunda", k:"韵达 快运 物流 查件 yunda yunda56"}
+  /*<LINKS>*/
+    var LINKS = [
+    {n:"欧百娜产品编码表",u:"https://docs.qq.com/sheet/DRHF1c0tieW16TXBI?jumpuin=2149772818&ADPUBNO=27303&ADTAG=CLIENT.QQ.5971_.0&ADSESSION=1683249048&ADUIN=2149772818&tab=BB08J2&friendUin=%25252BqPRcBWW6SXtXuPSqPheDA%25253D%25253D",c:"code",g:"欧",k:"编码 产品 欧百娜 bianma obn sheet"},
+    {n:"唯品胜共享编码表",u:"https://docs.qq.com/sheet/DVXRvZnpmd3FIVnNV?_t=1688975755076&tab=9qu2sz&groupUin=V862kmC1IUZ5EnQkWlxHOg%25253D%25253D&ADUIN=548793775&ADSESSION=1689314875&ADTAG=CLIENT.QQ.5989_.0&ADPUBNO=27321&jumpuin=548793775",c:"code",g:"唯",k:"编码 共享 唯品胜 weipinsheng bianma sheet"},
+    {n:"慧采产品表",u:"https://www.kdocs.cn/l/ckRYFLjO345F",c:"code",g:"慧采",k:"慧采 产品 编码 huicai chanpin bianma"},
+    {n:"自营产品表",u:"https://www.kdocs.cn/l/cteWIb5ILRQ7",c:"code",g:"自营",k:"自营 产品 编码 ziying chanpin bianma"},
+    {n:"物流信息查询",u:"https://www.kdocs.cn/l/ciBtU7DPQdk2",c:"query",i:"truck",k:"物流 快递 发货 运费 车辆 wuliu kuaidi"},
+    {n:"内勤货物查询",u:"https://www.kdocs.cn/l/cnvpIvh5l3SK",c:"query",g:"查货",k:"内勤 货物 查货 查单 chahuo neiqin"},
+    {n:"店铺对公信息查询",u:"https://www.kdocs.cn/l/cqImT9SOPAzj",c:"query",g:"对公",k:"店铺 对公 账户 打款 开户 duigong dianpu"},
+    {n:"欧百娜公司资质查询",u:"https://www.kdocs.cn/l/cePu9dYOeBMZ",c:"query",g:"资质",k:"公司 资质 证照 营业执照 zizhi gongsi"},
+    {n:"一般纳税人资质查询",u:"https://etax.beijing.chinatax.gov.cn:8443/xxbg/view/zhsffw/#/query/ybnsrzgcx",c:"query",i:"tax",k:"税 一般纳税人 发票 税务 国税 etax shui"},
+    {n:"大库代卖查询",u:"https://www.kdocs.cn/l/ccN3fotIAn4z",c:"stock",g:"代卖",k:"大库 代卖 寄售 代销 daimai"},
+    {n:"欧百娜大库房进销存",u:"https://www.kdocs.cn/l/ckL85SUhVD9L",c:"stock",g:"大库",k:"大库 库存 进销存 出入库 daku kucun"},
+    {n:"微米A库房库存",u:"https://kdocs.cn/l/cclal92TmcFW",c:"stock",g:"A",k:"微米 A 库存 weimi kucun"},
+    {n:"九宫格库房库存",u:"https://kdocs.cn/l/crYuuU5bknvj",c:"stock",g:"九",k:"九宫格 库存 jiugongge kucun"},
+    {n:"旭兰迪X1-X8库房产品表",u:"https://www.kdocs.cn/l/cu34H90NEiBD",c:"product",g:"旭",k:"旭兰迪 X1 X8 产品 型号 xulandi"},
+    {n:"大库产品重量体积统计表",u:"https://www.kdocs.cn/l/cdh1CopDoQu6",c:"product",g:"KG",k:"重量 体积 公斤 KG 抛重 立方 zhongliang tiji"},
+    {n:"丙烯酸色卡表",u:"https://www.kdocs.cn/l/cgl2d1aclonv",c:"product",i:"swatch",k:"丙烯酸 色卡 颜色 色号 bingxisuan seka"},
+    {n:"悬浮最新装箱规格",u:"https://www.kdocs.cn/l/che3YV1myz0P",c:"product",i:"box",k:"悬浮 装箱 规格 纸箱 包装 zhuangxiang xuanfu"},
+    {n:"产品质保期限",u:"https://www.kdocs.cn/l/cq1DnGNAuW0e",c:"product",g:"质保",k:"质保 保修 期限 售后 zhibao"},
+    {n:"蜜雪冰城下单录入",u:"https://www.kdocs.cn/l/cuP6mIWbooqm",c:"product",i:"mixue",k:"蜜雪冰城 下单 录入 奶茶 mixue dingdan"},
+    {n:"地胶拼接工具",u:"https://smallhua516.github.io/-2/",c:"tool",i:"puzzle",k:"地胶 拼接 拼图 拼花 工具 dijiao pinjie"},
+    {n:"场地配色工具",u:"https://smallhua516.github.io/obn-pickleball/",c:"tool",i:"color",k:"场地 配色 颜色 色彩 匹克球 changdi peise"},
+    {n:"水印处理工具",u:"https://smallhua516.github.io/obn-shuiyin/",c:"tool",i:"watermark",k:"水印 加水印 图片 工具 shuiyin"},
+    {n:"PDF处理转换工具",u:"https://www.ilovepdf.com/zh-cn",c:"tool",i:"pdf",k:"pdf 转换 合并 压缩 拆分 ilovepdf"},
+    {n:"抖音视频去水印下载工具",u:"https://dy.kukutool.com/",c:"tool",i:"douyin",k:"抖音 去水印 视频 下载 douyin tiktok shipin"},
+    {n:"所需工具/辅料表",u:"https://www.kdocs.cn/l/cqHAuNf24SFZ",c:"material",i:"drill",k:"工具 辅料 材料 清单 gongju fuliao"},
+    {n:"辅料用量表",u:"https://www.kdocs.cn/l/cr51r36oE4NX",c:"material",i:"paint",k:"辅料 用量 油漆 消耗 fuliao yongliang"},
+    {n:"VR+案例集",u:"https://vr.justeasy.cn/micro/cases/M3lreS8yNkF2V3RVNGJ1ZGpwMHc0dz09.html",c:"case",g:"VR",k:"VR 案例 全景  vr anli"},
+    {n:"悬浮全场+半场块数",u:"https://www.kdocs.cn/l/chrtwUv4olAV",c:"case",i:"court",k:"悬浮 全场 半场 块数 篮球场 场地 xuanfu quanchang banchang kuangshu"},
+    {n:"定制功能图案",u:"https://www.kdocs.cn/l/ctFBZKIW5aWO",c:"case",i:"hopscotch",k:"定制 功能 图案 跳房子 设计 dingzhi gongneng tuan"},
+    {n:"悬浮篮球场自主配色",u:"https://www.workbuddy.link/p/zqS7ve6EAdTIcEY211Rkxo",c:"case",i:"basketball",k:"悬浮 篮球场 自主 配色 地板 拼装 xuanfu lanqiuchang peise diban"},
+    {n:"安能快运",u:"https://www.ane56.com/self-Check.html",c:"express",i:"ane",k:"安能 快运 物流 查件 aneng56"},
+    {n:"壹米滴答",u:"https://www.yimidida.com/demoModel?id=86733879-66EF-6008-AA92-9962D41E1287&params=",c:"express",i:"yimidida",k:"壹米滴答 快运 物流 查件 yimidida"},
+    {n:"韵达快运",u:"https://www.yunda56.com/ky_ydioa/ydweb/search_kjcx.php?type=1",c:"express",i:"yunda",k:"韵达 快运 物流 查件 yunda yunda56"}
   ];
+  /*</LINKS>*/
 
   /* ============ 图形图标（内联 SVG，离线可用） ============ */
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">';
@@ -614,7 +752,9 @@ body.compact .go{bottom:11px;right:12px}
   /* ============ 状态 ============ */
   var state={q:"",cat:"all"};
   var DOM={};
-  ["chips","resultCount","groups","quick","quickList","empty","q","clearBtn","resetBtn","toast","totalCount","catCount","themeBtn","densityBtn","clockTime","clockDate","secretTrigger","lockMask","lockInput","lockBtn","lockMsg"].forEach(function(id){DOM[id]=document.getElementById(id);});
+  ["chips","resultCount","groups","quick","quickList","empty","q","clearBtn","resetBtn","toast","totalCount","catCount","themeBtn","densityBtn","clockTime","clockDate","secretTrigger","lockMask","lockInput","lockBtn","lockMsg","mgrBtn","mgrMask","mgrClose","mgrNote","mgrTip","linkList","catList","addLinkBtn","addCatBtn","mgrReset","mgrExport"].forEach(function(id){DOM[id]=document.getElementById(id);});
+  /* 加载用户在「管理面板」里保存过的自定义数据 */
+  loadData();
   DOM.totalCount.textContent=LINKS.length;
   DOM.catCount.textContent=CATS.length;
 
@@ -751,15 +891,20 @@ body.compact .go{bottom:11px;right:12px}
     var tag=(e.target.tagName||"").toLowerCase();
     var typing=(tag==="input"||tag==="textarea"||e.target.isContentEditable);
     if((e.key==="/"&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){
-      if(DOM.lockMask.classList.contains("show"))return;
+      if(DOM.lockMask.classList.contains("show")||mgrOpen())return;
       e.preventDefault();DOM.q.focus();DOM.q.select();return;
     }
     if(e.key==="Escape"){
       if(DOM.lockMask.classList.contains("show")){closeLock();return;}
+      if(mgrOpen()){
+        if(document.querySelector(".mform")){closeForms();}
+        else closeMgr();
+        return;
+      }
       if(!typing){DOM.q.value="";doSearch("");state.cat="all";renderAll();}
       return;
     }
-    if(DOM.lockMask.classList.contains("show"))return;
+    if(DOM.lockMask.classList.contains("show")||mgrOpen())return;
     if(e.altKey&&/^[1-9]$/.test(e.key)){
       var cards=DOM.groups.querySelectorAll(".card-main");
       var target=cards[parseInt(e.key,10)-1];
@@ -814,6 +959,292 @@ body.compact .go{bottom:11px;right:12px}
   });
   DOM.lockMask.addEventListener("click",function(e){if(e.target===DOM.lockMask)closeLock();});
 
+  /* ============================================================
+     ============ 管理面板：可视化增删链接 / 分类 ============
+     ============================================================ */
+  var KEY_CATS="obn_cats", KEY_LINKS="obn_links";
+
+  /* 加载已保存的自定义数据（深拷贝容错） */
+  function loadData(){
+    try{
+      var c=get(KEY_CATS), l=get(KEY_LINKS);
+      if(Array.isArray(c)&&c.length&&c.every(function(x){return x&&x.id&&x.name;}))CATS=c;
+      if(Array.isArray(l))LINKS=l;
+    }catch(e){}
+  }
+  function saveData(){
+    set(KEY_CATS,CATS);set(KEY_LINKS,LINKS);
+    DOM.totalCount.textContent=LINKS.length;
+    DOM.catCount.textContent=CATS.length;
+  }
+  function resetData(){
+    try{localStorage.removeItem(KEY_CATS);localStorage.removeItem(KEY_LINKS);}catch(e){}
+    mem[KEY_CATS]=undefined;mem[KEY_LINKS]=undefined;
+  }
+
+  /* 内置图形图标清单（供表单下拉选择） */
+  var ICON_CHOICES=[
+    ["","（不使用图形）"],["truck","物流车"],["tax","税章 ¥"],["box","纸箱"],["puzzle","拼图"],
+    ["color","调色板"],["watermark","水印"],["pdf","PDF"],["douyin","抖音"],["swatch","色卡"],
+    ["mixue","蜜雪冰城"],["drill","电钻"],["paint","油漆"],["ane","安能"],
+    ["yimidida","壹米滴答"],["yunda","韵达"],["court","篮球场"],["hopscotch","跳房子"],
+    ["basketball","篮球"],["pickleball","匹克球"]
+  ];
+  var PALETTE=[
+    ["#6366f1","#a855f7"],["#0ea5e9","#22d3ee"],["#10b981","#4ade80"],["#f59e0b","#fb923c"],
+    ["#ec4899","#f472b6"],["#0d9488","#14b8a6"],["#3b82f6","#818cf8"],["#e11d48","#fb7185"],
+    ["#8b5cf6","#d946ef"],["#64748b","#94a3b8"]
+  ];
+
+  function mgrNote(){
+    var dirty=get(KEY_LINKS)||get(KEY_CATS);
+    DOM.mgrNote.innerHTML='在这里增删链接和分类，<b>改完点右下「下载新网页」</b>替换原来的文件即可生效。'
+      +'本页改动会自动保存在这台电脑，刷新不丢；想还原成最初的样子点「恢复初始」。当前共 <b>'+LINKS.length+'</b> 个链接、<b>'+CATS.length+'</b> 个分类。';
+    DOM.mgrTip.innerHTML=dirty?'<b>● 有自定义改动</b> · 记得下载新网页':'改动后记得点「下载新网页」保存';
+  }
+  function openMgr(){mgrNote();renderMgrLists();DOM.mgrMask.classList.add("show");}
+  function closeMgr(){DOM.mgrMask.classList.remove("show");closeForms();}
+  /* ---- 管理入口：仅本地文件(file://)打开时可见；线上发布版彻底隐藏 ----
+     你自己双击本地 HTML 就能管理；上传到 GitHub 后，同事打开网页看不到任何管理入口。 */
+  var IS_LOCAL=(location.protocol==="file:");
+  if(IS_LOCAL){
+    DOM.mgrBtn.addEventListener("click",openMgr);
+  }else{
+    /* 线上：把管理按钮和整个面板从页面移除，不留任何可见痕迹 */
+    if(DOM.mgrBtn&&DOM.mgrBtn.parentNode)DOM.mgrBtn.parentNode.removeChild(DOM.mgrBtn);
+    if(DOM.mgrMask&&DOM.mgrMask.parentNode)DOM.mgrMask.parentNode.removeChild(DOM.mgrMask);
+  }
+  DOM.mgrClose.addEventListener("click",closeMgr);
+  DOM.mgrMask.addEventListener("click",function(e){if(e.target===DOM.mgrMask)closeMgr();});
+
+  /* Tab 切换 */
+  document.querySelectorAll(".mgr-tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      document.querySelectorAll(".mgr-tab").forEach(function(x){x.classList.remove("on");});
+      t.classList.add("on");
+      var isLink=t.getAttribute("data-tab")==="links";
+      document.getElementById("pane-links").hidden=!isLink;
+      document.getElementById("pane-cats").hidden=isLink;
+      closeForms();
+    });
+  });
+
+  /* ---------- 列表渲染 ---------- */
+  function iconPreview(item,c){
+    var inner=item.i?(ICONS[item.i]||glyph("·")):glyph(item.g||"·");
+    return '<span class="mrow-ico" style="background:'+grad(c||CATS[0])+'">'+inner+'</span>';
+  }
+  function renderMgrLists(){renderLinkList();renderCatList();}
+
+  function renderLinkList(){
+    if(!LINKS.length){DOM.linkList.innerHTML='<p class="mgr-note">还没有链接，点上方「＋ 新增链接」添加。</p>';return;}
+    DOM.linkList.innerHTML=LINKS.map(function(l,idx){
+      var c=cat(l.c);
+      var sub=(c?c.name:"?")+(l.u?" · "+host(l.u):"");
+      return '<div class="mrow" data-li="'+idx+'">'
+        +iconPreview(l,c)
+        +'<div class="mrow-main"><div class="mrow-name">'+esc(l.n||"（未命名）")+'</div><div class="mrow-sub">'+esc(sub)+'</div></div>'
+        +'<div class="mrow-ops">'
+        +'<button class="mop" type="button" data-le="'+idx+'" title="编辑" aria-label="编辑">✎</button>'
+        +'<button class="mop" type="button" data-lu="'+idx+'" title="上移" aria-label="上移">↑</button>'
+        +'<button class="mop" type="button" data-ld="'+idx+'" title="下移" aria-label="下移">↓</button>'
+        +'<button class="mop del" type="button" data-lx="'+idx+'" title="删除" aria-label="删除">🗑</button>'
+        +'</div></div>';
+    }).join("");
+  }
+
+  function renderCatList(){
+    if(!CATS.length){DOM.catList.innerHTML='<p class="mgr-note">还没有分类，点上方「＋ 新增分类」添加。</p>';return;}
+    DOM.catList.innerHTML=CATS.map(function(c,idx){
+      var n=LINKS.filter(function(l){return l.c===c.id;}).length;
+      var sw='<span class="mrow-ico" style="background:'+grad(c)+'"></span>';
+      return '<div class="mrow" data-ci="'+idx+'">'
+        +sw
+        +'<div class="mrow-main"><div class="mrow-name">'+esc(c.name)+'</div><div class="mrow-sub">'+esc(c.short||"")+' · '+n+' 个链接 · '+esc(c.id)+'</div></div>'
+        +'<div class="mrow-ops">'
+        +'<button class="mop" type="button" data-ce="'+idx+'" title="编辑" aria-label="编辑">✎</button>'
+        +'<button class="mop" type="button" data-cu="'+idx+'" title="上移" aria-label="上移">↑</button>'
+        +'<button class="mop" type="button" data-cd="'+idx+'" title="下移" aria-label="下移">↓</button>'
+        +'<button class="mop del" type="button" data-cx="'+idx+'" title="删除" aria-label="删除">🗑</button>'
+        +'</div></div>';
+    }).join("");
+  }
+
+  /* ---------- 表单：新建/编辑 ---------- */
+  function closeForms(){
+    var old=document.querySelectorAll(".mform");
+    for(var i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);
+  }
+  function afterChange(){saveData();renderAll();mgrNote();}
+
+  /* 链接表单。idx 为数字=编辑该条；-1=新增；null=不显示 */
+  function showLinkForm(idx){
+    closeForms();
+    var isNew=(idx===-1),item=isNew?{n:"",u:"",c:(CATS[0]?CATS[0].id:""),g:"",k:""}:LINKS[idx];
+    if(!item)return;
+    var row=DOM.linkList.querySelector('[data-li="'+(isNew?0:idx)+'"]');
+    var form=document.createElement("div");form.className="mform";
+    var catOpts=CATS.map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===item.c?" selected":"")+'>'+esc(c.name)+'</option>';}).join("");
+    var icoOpts=ICON_CHOICES.map(function(o){return '<option value="'+esc(o[0])+'"'+((item.i||"")===o[0]?" selected":"")+'>'+esc(o[1])+'</option>';}).join("");
+    form.innerHTML=
+      '<div class="mf"><label>名称</label><input id="ffName" type="text" value="'+esc(item.n||"")+'" placeholder="例如：库存查询"></div>'
+      +'<div class="mf"><label>网址（完整粘贴）</label><input id="ffUrl" type="text" value="'+esc(item.u||"")+'" placeholder="https://…"></div>'
+      +'<div class="mf"><label>所属分类</label><select id="ffCat">'+catOpts+'</select></div>'
+      +'<div class="mf"><label>图标</label><div class="mf-ico-preview"><select id="ffIco">'+icoOpts+'</select><span id="ffIcoPrev"></span></div></div>'
+      +'<div class="mf full" id="ffGlyphWrap"><label>文字图标（当图标选「不使用图形」时填写，如 欧 / 查货 / KG，1-3 字）</label><input id="ffGlyph" type="text" value="'+esc(item.g||"")+'" maxlength="4" placeholder="欧"></div>'
+      +'<div class="mf full"><label>搜索关键词（空格分隔，可写拼音，可留空）</label><input id="ffKey" type="text" value="'+esc(item.k||"")+'" placeholder="库存 kucun"></div>'
+      +'<div class="mf-actions">'
+      +'<button class="mf-btn cancel" type="button" id="ffCancel">取消</button>'
+      +'<button class="mf-btn save" type="button" id="ffSave">'+(isNew?"添加":"保存")+'</button>'
+      +'</div>';
+    if(isNew){DOM.linkList.insertBefore(form,DOM.linkList.firstChild);}
+    else{row.parentNode.insertBefore(form,row.nextSibling);}
+    function syncPrev(){
+      var pv=form.querySelector("#ffIcoPrev"),ic=form.querySelector("#ffIco").value;
+      pv.innerHTML=ic?'<span class="mrow-ico" style="background:'+grad(cat(form.querySelector("#ffCat").value))+'">'+(ICONS[ic]||"")+'</span>':'';
+      form.querySelector("#ffGlyphWrap").style.display=ic?"none":"";
+    }
+    form.querySelector("#ffIco").addEventListener("change",syncPrev);
+    form.querySelector("#ffCat").addEventListener("change",syncPrev);
+    syncPrev();
+    form.querySelector("#ffCancel").addEventListener("click",closeForms);
+    form.querySelector("#ffSave").addEventListener("click",function(){
+      var n=form.querySelector("#ffName").value.trim();
+      var u=form.querySelector("#ffUrl").value.trim();
+      if(!n){toast("请填写名称");form.querySelector("#ffName").focus();return;}
+      if(!u){toast("请填写网址");form.querySelector("#ffUrl").focus();return;}
+      var ic=form.querySelector("#ffIco").value;
+      var obj={n:n,u:u,c:form.querySelector("#ffCat").value||(CATS[0]&&CATS[0].id),k:form.querySelector("#ffKey").value.trim()};
+      if(ic)obj.i=ic; else obj.g=form.querySelector("#ffGlyph").value.trim()||"·";
+      if(isNew)LINKS.push(obj); else LINKS[idx]=obj;
+      saveData();closeForms();renderMgrLists();renderAll();toast(isNew?"已添加链接":"已保存修改");
+    });
+    form.querySelector("#ffName").focus();
+  }
+
+  /* 分类表单 */
+  function showCatForm(idx){
+    closeForms();
+    var isNew=(idx===null);
+    var c=isNew?{name:"",short:"",no:("0"+(CATS.length+1)).slice(-2),c1:PALETTE[CATS.length%PALETTE.length][0],c2:PALETTE[CATS.length%PALETTE.length][1]}:CATS[idx];
+    if(!c)return;
+    var row=isNew?null:DOM.catList.querySelector('[data-ci="'+idx+'"]');
+    var form=document.createElement("div");form.className="mform";
+    var palOpts=PALETTE.map(function(p,i){var on=(p[0]===c.c1&&p[1]===c.c2);return '<option value="'+i+'"'+(on?" selected":"")+'>配色 '+(i+1)+'</option>';}).join("");
+    form.innerHTML=
+      '<div class="mf"><label>分类名称</label><input id="fcName" type="text" value="'+esc(c.name||"")+'" placeholder="例如：财务类"></div>'
+      +'<div class="mf"><label>筛选条短名</label><input id="fcShort" type="text" value="'+esc(c.short||"")+'" placeholder="例如：财务"></div>'
+      +'<div class="mf"><label>配色</label><select id="fcPal">'+palOpts+'</select></div>'
+      +'<div class="mf"><label>编号</label><input id="fcNo" type="text" value="'+esc(c.no||"")+'" maxlength="3" placeholder="09"></div>'
+      +'<div class="mf full"><label>预览</label><div class="mf-ico-preview"><span class="mrow-ico" id="fcPrev" style="background:'+grad(c)+'"></span></div></div>'
+      +'<div class="mf-actions">'
+      +'<button class="mf-btn cancel" type="button" id="fcCancel">取消</button>'
+      +'<button class="mf-btn save" type="button" id="fcSave">'+(isNew?"添加":"保存")+'</button>'
+      +'</div>';
+    if(isNew)DOM.catList.insertBefore(form,DOM.catList.firstChild);
+    else row.parentNode.insertBefore(form,row.nextSibling);
+    function syncPrev(){var p=PALETTE[parseInt(form.querySelector("#fcPal").value,10)]||PALETTE[0];form.querySelector("#fcPrev").style.background="linear-gradient(140deg,"+p[0]+","+p[1]+")";}
+    form.querySelector("#fcPal").addEventListener("change",syncPrev);syncPrev();
+    form.querySelector("#fcCancel").addEventListener("click",closeForms);
+    form.querySelector("#fcSave").addEventListener("click",function(){
+      var name=form.querySelector("#fcName").value.trim();
+      if(!name){toast("请填写分类名称");form.querySelector("#fcName").focus();return;}
+      var p=PALETTE[parseInt(form.querySelector("#fcPal").value,10)]||PALETTE[0];
+      var obj={name:name,short:form.querySelector("#fcShort").value.trim()||name,no:form.querySelector("#fcNo").value.trim()||("0"+(CATS.length+1)).slice(-2),c1:p[0],c2:p[1]};
+      if(isNew){
+        var base="cat",id=base,seq=1;
+        while(CATS.some(function(x){return x.id===id;})){id=base+(++seq);}
+        obj.id=id;CATS.push(obj);
+      }else{
+        obj.id=c.id;CATS[idx]=obj;
+      }
+      saveData();closeForms();renderMgrLists();renderAll();toast(isNew?"已添加分类":"已保存修改");
+    });
+    form.querySelector("#fcName").focus();
+  }
+
+  /* ---------- 列表按钮事件（上移/下移/编辑/删除/新增） ---------- */
+  DOM.mgrMask.addEventListener("click",function(e){
+    var t=e.target;
+    function num(attr){var v=t.getAttribute(attr);return v===null?null:parseInt(v,10);}
+    var v;
+    if((v=num("data-le"))!==null){showLinkForm(v);return;}
+    if((v=num("data-ce"))!==null){showCatForm(v);return;}
+    if((v=num("data-lu"))!==null){if(v>0){var a=LINKS[v-1];LINKS[v-1]=LINKS[v];LINKS[v]=a;saveData();renderMgrLists();renderAll();}return;}
+    if((v=num("data-ld"))!==null){if(v<LINKS.length-1){var a=LINKS[v+1];LINKS[v+1]=LINKS[v];LINKS[v]=a;saveData();renderMgrLists();renderAll();}return;}
+    if((v=num("data-cu"))!==null){if(v>0){var a=CATS[v-1];CATS[v-1]=CATS[v];CATS[v]=a;saveData();renderMgrLists();renderAll();}return;}
+    if((v=num("data-cd"))!==null){if(v<CATS.length-1){var a=CATS[v+1];CATS[v+1]=CATS[v];CATS[v]=a;saveData();renderMgrLists();renderAll();}return;}
+    if((v=num("data-lx"))!==null){
+      var name=LINKS[v]&&LINKS[v].n;
+      if(confirm("确定删除链接「"+(name||"")+"」吗？")){
+        LINKS.splice(v,1);
+        var f=favs().filter(function(x){return x!==name;});set("obn_favs",f);
+        saveData();closeForms();renderMgrLists();renderAll();toast("已删除");
+      }
+      return;
+    }
+    if((v=num("data-cx"))!==null){
+      var c=CATS[v],cnt=LINKS.filter(function(l){return l.c===c.id;}).length;
+      if(!confirm("确定删除分类「"+c.name+"」吗？"+(cnt?"该分类下的 "+cnt+" 个链接也会一起删除。":"")))return;
+      CATS.splice(v,1);
+      LINKS=LINKS.filter(function(l){return l.c!==c.id;});
+      saveData();closeForms();renderMgrLists();renderAll();toast("已删除分类");
+      return;
+    }
+  });
+  DOM.addLinkBtn.addEventListener("click",function(){showLinkForm(-1);});
+  DOM.addCatBtn.addEventListener("click",function(){showCatForm(null);});
+  DOM.mgrReset.addEventListener("click",function(){
+    if(!confirm("确定恢复成文件最初的样子吗？你在这台电脑上的所有改动都会清除。"))return;
+    resetData();location.reload();
+  });
+
+  /* ---------- 导出：生成含最新数据的完整 HTML ---------- */
+  function jsStr(s){return JSON.stringify(s==null?"":String(s));}
+  function catSrc(c){
+    return "{id:"+jsStr(c.id)+",name:"+jsStr(c.name)+",short:"+jsStr(c.short)+",no:"+jsStr(c.no)+",c1:"+jsStr(c.c1)+",c2:"+jsStr(c.c2)+"}";
+  }
+  function linkSrc(l){
+    var parts=["n:"+jsStr(l.n),"u:"+jsStr(l.u),"c:"+jsStr(l.c)];
+    if(l.i)parts.push("i:"+jsStr(l.i)); else parts.push("g:"+jsStr(l.g||"·"));
+    parts.push("k:"+jsStr(l.k||""));
+    return "{"+parts.join(",")+"}";
+  }
+  function replaceBlock(html,startTag,endTag,body){
+    var i=html.indexOf(startTag),j=html.indexOf(endTag,i);
+    if(i<0||j<0)return html;
+    return html.slice(0,i+startTag.length)+"\n    "+body+"\n  "+html.slice(j);
+  }
+  function buildExportHTML(){
+    /* script 是 raw-text 元素，textContent 保留 & < > 原样（outerHTML 会转义）。
+       取干净脚本源码 → 替换数据区 → 嵌回 outerHTML 外壳，避免实体转义破坏 URL。 */
+    var scripts=document.getElementsByTagName("script"),cleanSrc="";
+    for(var i=0;i<scripts.length;i++){if(scripts[i].textContent.indexOf("/*<CATS>*/")>-1){cleanSrc=scripts[i].textContent;break;}}
+    if(!cleanSrc)throw new Error("找不到源码模板");
+    var catsSrc=CATS.map(function(c,i){return (i?"    ":"")+catSrc(c);}).join(",\n");
+    var linksSrc=LINKS.map(function(l,i){return (i?"    ":"")+linkSrc(l);}).join(",\n");
+    cleanSrc=replaceBlock(cleanSrc,"/*<CATS>*/","/*</CATS>*/","var CATS = [\n    "+catsSrc+"\n  ];");
+    cleanSrc=replaceBlock(cleanSrc,"/*<LINKS>*/","/*</LINKS>*/","var LINKS = [\n    "+linksSrc+"\n  ];");
+    /* 用干净源码替换外壳中被转义的 script 区块 */
+    var closeTag="</"+"script>";
+    var out=RAW_HTML.replace(/<script>[\s\S]*?<\/script>/,function(){return "<script>"+cleanSrc+closeTag;});
+    return out;
+  }
+  DOM.mgrExport.addEventListener("click",function(){
+    try{
+      var html=buildExportHTML();
+      var blob=new Blob(["\ufeff",html],{type:"text/html;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");a.href=url;a.download="办公导航.html";
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url);},1500);
+      toast("已生成新网页，请用新文件替换原文件");
+    }catch(err){toast("导出失败："+err.message);}
+  });
+
+  /* 管理面板打开时，屏蔽全局搜索/快捷键 */
+  function mgrOpen(){return DOM.mgrMask.classList.contains("show");}
+
   /* 时钟 */
   function tick(){
     var d=new Date(),p=function(n){return n<10?"0"+n:""+n;};
@@ -825,6 +1256,4 @@ body.compact .go{bottom:11px;right:12px}
 
   renderAll();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
